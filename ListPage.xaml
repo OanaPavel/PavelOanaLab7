@@ -11,7 +11,9 @@
                 Text="{Binding Description}"
                 MaxLength="250"
                 HeightRequest="100" />
-
+        <Entry Placeholder="Budget (lei)"
+                Keyboard="Numeric"
+                Text="{Binding Budget}" />
         <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
             <Button Text="Save"
                     Clicked="OnSaveButtonClicked" />

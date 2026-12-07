@@ -33,6 +33,14 @@ public class ShoppingListDatabase
             .Where(s => s.ID == id)
             .FirstOrDefaultAsync();
     }
+    public async Task<List<ShopList>> SearchShopListsAsync(string text)
+    {
+        var db = await GetConnectionAsync();
+        return await db.Table<ShopList>()
+            .Where(s => s.Description.Contains(text))
+            .OrderByDescending(s => s.Date)
+            .ToListAsync();
+    }
 
     public async Task<int> SaveShopListAsync(ShopList slist)
     {

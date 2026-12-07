@@ -33,7 +33,13 @@ public partial class ListPage : ContentPage, IQueryAttributable
                 "Introduceți descrierea listei de cumpărături.", "OK");
             return;
         }
-
+		
+		if (slist.Budget <= 0)
+        {
+            await DisplayAlertAsync("Buget invalid",
+                "Bugetul trebuie să fie un număr pozitiv.", "OK");
+            return;
+        }
         slist.Date = DateTime.Now;
 
         try
